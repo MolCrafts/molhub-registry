@@ -1,0 +1,57 @@
+# Transcribed from the molhub Python catalogue: src/molhub/dataset/omol25.py
+# at MolCrafts/molhub 317e2e4. Every value below is the one that manifest
+# declares; nothing was measured or computed for this record.
+kind: dataset
+namespace: fairchem
+name: omol25
+version: "1"
+
+title: OMol25 — Open Molecules 2025 energy and forces
+description: >-
+  ωB97M-V/def2-TZVPD single points with total energy (eV) and forces (eV/Å);
+  positions Å. Files are *.aselmdb tarballs. 4m is the published 4-million
+  training subsample; val is official general validation; val-neutral is the
+  small Neutral smoke tarball, never protocol val. Domain views are
+  assignment() projections of official val. omol-elem-refs hosts the combined
+  element table YAML as a Manifest file role; it is not fitted here. Not the
+  100M All dump.
+license: CC-BY-4.0
+doi: 10.48550/arXiv.2505.08762
+
+artifacts:
+  - role: val-neutral
+    filename: val_neutral.tar.gz
+    format: ase-row
+    media_type: application/gzip
+    size: 124585282
+    locators:
+      - https://dl.fbaipublicfiles.com/opencatalystproject/data/omol/250514/neutral_val.tar.gz
+
+  - role: 4m
+    filename: train_4M.tar.gz
+    format: ase-row
+    media_type: application/gzip
+    size: 19983081456
+    locators:
+      - https://dl.fbaipublicfiles.com/opencatalystproject/data/omol/250514/train_4M.tar.gz
+
+  - role: val
+    filename: val.tar.gz
+    format: ase-row
+    media_type: application/gzip
+    size: 21293980744
+    locators:
+      - https://dl.fbaipublicfiles.com/opencatalystproject/data/omol/250514/val.tar.gz
+
+  - role: omol-elem-refs
+    filename: uma_v1_hof_lin_refs.yaml
+    format: yaml
+    size: 11549
+    locators:
+      - https://raw.githubusercontent.com/facebookresearch/fairchem/41d36dc6bf8ced6348dc73e6aaf54d0527ebd8c9/configs/allscaip/element_refs/uma_v1_hof_lin_refs.yaml
+
+targets:
+  graph_level:
+    - energy
+  atom_level:
+    - forces

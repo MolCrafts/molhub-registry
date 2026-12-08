@@ -1,0 +1,31 @@
+# Transcribed from the molhub Python catalogue: src/molhub/dataset/polymer_tg.py
+# at MolCrafts/molhub 317e2e4. Every value below is the one that manifest
+# declares; nothing was measured or computed for this record.
+kind: dataset
+namespace: molcrafts
+name: polymer-tg
+version: v4
+
+title: LAMALAB curated polymer glass-transition temperatures
+description: >-
+  Experimentally measured glass-transition temperatures for polymers, given as
+  PSMILES plus Tg in kelvin, curated by LAMALAB for PolyMetriX. Zenodo v4:
+  polymer-class table, same checksum as v2. PolyMetriX CuratedGlassTempDataset
+  downloads this record.
+license: CC-BY-4.0
+doi: 10.5281/zenodo.15210035
+
+artifacts:
+  - role: main
+    filename: LAMALAB_CURATED_Tg_structured_polymerclass.csv
+    format: psmiles-csv
+    media_type: text/csv
+    digest: md5:833ca70192089b0613b3292394b91c57
+    size: 5296460
+    locators:
+      - zenodo://15210035/LAMALAB_CURATED_Tg_structured_polymerclass.csv
+
+targets:
+  graph_level:
+    - labels.Exp_Tg(K)
+  atom_level: []
