@@ -1,0 +1,34 @@
+# Transcribed from the molhub Python catalogue: src/molhub/dataset/liqwat.py
+# at MolCrafts/molhub 317e2e4. Every value below is the one that manifest
+# declares; nothing was measured or computed for this record.
+kind: dataset
+namespace: molcrafts
+name: liqwat
+version: "1"
+
+title: LIQWAT — itinerant polarization and Wannier centers for liquid water
+description: >-
+  64 water molecules in a cubic 23.493 Bohr box, from a CP2K/BLYP ab initio MD
+  trajectory. 19543 frames sampled every 1 fs carry the total dipole moment,
+  the itinerant polarization and per-atom REPEAT charges; a further 126 frames
+  carry Wannier centers. Atomic units throughout. Electrostatics only -- the
+  dataset has no energies and no forces.
+license: CC-BY-4.0
+doi: 10.5281/zenodo.4752246
+
+artifacts:
+  - role: main
+    filename: LIQWAT_dataset.tar.gz
+    format: liqwat-tar
+    media_type: application/gzip
+    digest: md5:42250c6f3802ce9519e7d902cdbac9c0
+    size: 92444985
+    locators:
+      - zenodo://4752246/LIQWAT_dataset.tar.gz
+
+targets:
+  graph_level:
+    - dipole
+    - polarization
+  atom_level:
+    - charges
