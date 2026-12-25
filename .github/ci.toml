@@ -1,0 +1,32 @@
+# The checks of this repository: MolCrafts/molcrafts-ci/docs/ci.md.
+[tools]
+node = "22"
+
+# The contract and the tools that judge this database.
+[partners]
+molhub = "MolCrafts/molhub@dev"
+
+# Data-only layout, every manifest valid, read models build.
+[check.registry]
+setup = "npm --prefix ../molhub ci"
+run = [
+  'npm --prefix ../molhub run registry:layout -- "$PWD"',
+  'npm --prefix ../molhub run registry:validate -- "$PWD/artifacts"',
+  'npm --prefix ../molhub run registry:build -- "$PWD/artifacts" "$PWD/dist"',
+  "test -s dist/registry.json && test -s dist/registry.yaml",
+]
+
+# The tools themselves, as this database gets them.
+[check.tooling]
+stage = "master"
+setup = "npm --prefix ../molhub ci"
+run = [
+  "npm --prefix ../molhub run contract:check",
+  "npm --prefix ../molhub run lint --workspace @molcrafts/molhub-registry-tools",
+  "npm --prefix ../molhub run typecheck --workspace @molcrafts/molhub-registry-tools",
+  "npm --prefix ../molhub run registry:test",
+]
+
+[check.lint]
+stage = "master"
+run = "uvx pre-commit run --all-files --show-diff-on-failure"
