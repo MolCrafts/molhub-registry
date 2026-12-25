@@ -61,21 +61,27 @@ The manifest contract is documented in
 Every workflow checks out the MolHub toolchain (`MolCrafts/molhub` at `dev`)
 and validates this database with it.
 
-Each workflow's first job, `<file> / context`, calls
-`MolCrafts/molcrafts-ci/.github/workflows/context.yml`, and every other job
-gates on its outputs. The tier is fast on a feature-branch push to MolCrafts,
-full on every push to a fork (proven before its pull request), on `dev` and
-`master` on MolCrafts, on pull requests, tags and dispatches.
+A clone needs the hooks and the sibling checkout `../molhub`, a machine needs
+`molci`:
 
-| workflow | fast tier | full tier | upstream only |
-|---|---|---|---|
-| `test.yml` | `test / registry` (layout, validate, build read models), `test / workflows` (the workflows against the MolCrafts CI scheme, `actions/check-workflows`) | + `test / tooling` (MolHub contract and registry-tools gates) | — |
-| `deploy.yml` | — | — | push to `master`: `deploy / snapshot` publishes `dist/` to Cloudflare Pages (environment `cloudflare-pages`) and asks MolHub Web to rebuild |
-| `nightly.yml` | — | — | weekly: `nightly / health` checks every locator's metadata |
+```bash
+uv tool install "molcrafts-ci @ git+https://github.com/MolCrafts/molcrafts-ci@v1"
+uvx pre-commit install
+molci partners && npm --prefix ../molhub ci
+```
 
-`test / result` is the one required check. A pull request inside a fork is
-skipped: its push already ran the full tier. Every `MolCrafts/molcrafts-ci`
-action and reusable workflow is pinned to a full commit SHA.
+A push checks the layout, validates every manifest and builds the read models.
+`master` also runs the MolHub contract and registry-tools checks; a pull
+request from a fork gets the push checks. The checks are listed in
+`.github/ci.toml`, and the scheme is described in
+[molcrafts-ci](https://github.com/MolCrafts/molcrafts-ci/blob/dev/docs/ci.md).
+`test / result` is the one required check; on a pull request from this
+repository it is skipped, which counts as passed.
+
+| workflow | when |
+|---|---|
+| `deploy.yml` | push to `master`: `deploy / snapshot` publishes `dist/` to Cloudflare Pages (environment `cloudflare-pages`) and asks MolHub Web to rebuild |
+| `nightly.yml` | weekly: `nightly / health` checks every locator's metadata |
 
 ## License
 
