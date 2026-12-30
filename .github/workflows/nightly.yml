@@ -11,35 +11,26 @@ permissions:
   contents: read
 
 # One group per file, workflow, event and ref; a nightly run is never cancelled.
-# The canonical block: actions/check-workflows.
 concurrency:
   group: nightly-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  # Where this run happens, decided once: MolCrafts/molcrafts-ci context.yml.
-  context:
-    permissions:
-      contents: read
-    name: nightly
-    uses: MolCrafts/molcrafts-ci/.github/workflows/context.yml@3cc26f4ff1b8b6d09365d677c4a05cc8cbb70a76
-
   health:
     name: nightly / health
-    needs: context
-    if: needs.context.outputs.upstream == 'true'
+    if: github.repository_owner == 'MolCrafts'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.context.outputs.source-ref }}
-      - uses: MolCrafts/molcrafts-ci/actions/setup-partners@3cc26f4ff1b8b6d09365d677c4a05cc8cbb70a76
+          ref: dev
+      - uses: actions/checkout@v7
         with:
           repository: MolCrafts/molhub
           ref: dev
           path: .molhub-tooling
-      - uses: MolCrafts/molcrafts-ci/actions/setup-node@3cc26f4ff1b8b6d09365d677c4a05cc8cbb70a76
+      - uses: MolCrafts/molcrafts-ci/actions/setup-node@v1
         with:
           working-directory: .molhub-tooling
       - name: Layout, validate, and build the registry
