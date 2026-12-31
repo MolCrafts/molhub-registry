@@ -56,6 +56,32 @@ The manifest contract is documented in
 - `dist/` is disposable output and must not be committed.
 - CI checks out the MolHub toolchain and validates this database with it.
 
+## CI
+
+Every workflow checks out the MolHub toolchain (`MolCrafts/molhub` at `dev`)
+and validates this database with it.
+
+A clone needs the hooks and the sibling checkout `../molhub`, a machine needs
+`molci`:
+
+```bash
+uv tool install "molcrafts-ci @ git+https://github.com/MolCrafts/molcrafts-ci@v1"
+uvx pre-commit install
+molci partners && npm --prefix ../molhub ci
+```
+
+A push runs every check of `.github/ci.toml` that it can break, to the end.
+GitHub repeats all of them on Linux, for a pull request into `master` or from a
+fork. The checks are listed in `.github/ci.toml`, and the scheme is described in
+[molcrafts-ci](https://github.com/MolCrafts/molcrafts-ci/blob/dev/docs/ci.md).
+`test / result` is the one required check; on a pull request from this
+repository it is skipped, which counts as passed.
+
+| workflow | when |
+|---|---|
+| `deploy.yml` | push to `master`: `deploy / snapshot` publishes `dist/` to Cloudflare Pages (environment `cloudflare-pages`) and asks MolHub Web to rebuild |
+| `nightly.yml` | weekly: `nightly / health` checks every locator's metadata |
+
 ## License
 
 BSD-3-Clause.
