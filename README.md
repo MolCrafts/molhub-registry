@@ -70,10 +70,9 @@ uvx pre-commit install
 molci partners && npm --prefix ../molhub ci
 ```
 
-A push checks the layout, validates every manifest and builds the read models.
-`master` also runs the MolHub contract and registry-tools checks; a pull
-request from a fork gets the push checks. The checks are listed in
-`.github/ci.toml`, and the scheme is described in
+A push runs every check of `.github/ci.toml` that it can break, to the end.
+GitHub repeats all of them on Linux, for a pull request into `master` or from a
+fork. The checks are listed in `.github/ci.toml`, and the scheme is described in
 [molcrafts-ci](https://github.com/MolCrafts/molcrafts-ci/blob/dev/docs/ci.md).
 `test / result` is the one required check; on a pull request from this
 repository it is skipped, which counts as passed.
