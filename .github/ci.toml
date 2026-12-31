@@ -1,6 +1,6 @@
 # The checks of this repository: MolCrafts/molcrafts-ci/docs/ci.md.
 [tools]
-node = "22"
+node = "26"
 
 # The contract and the tools that judge this database.
 [partners]
@@ -18,7 +18,6 @@ run = [
 
 # The tools themselves, as this database gets them.
 [check.tooling]
-stage = "master"
 setup = "npm --prefix ../molhub ci"
 run = [
   "npm --prefix ../molhub run contract:check",
@@ -28,5 +27,4 @@ run = [
 ]
 
 [check.lint]
-stage = "master"
 run = "uvx pre-commit run --all-files --show-diff-on-failure"
